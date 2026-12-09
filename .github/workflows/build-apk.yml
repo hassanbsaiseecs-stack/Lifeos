@@ -12,52 +12,46 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
           node-version: 24
-
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
 
-      - uses: android-actions/setup-android@v3
+      - name: Prepare Android SDK (already on the runner)
+        run: |
+          echo "ANDROID_HOME=$ANDROID_HOME"
+          SDKM="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-37" "platform-tools" || true
 
       - name: Install packages
         run: npm ci || npm install
-
       - name: Bundle the app
         run: npx esbuild src/main.js --bundle --format=iife --target=chrome90 --minify --outfile=www/app.js
-
       - name: Create Android project
         run: |
           rm -rf android
           npx cap add android
           node scripts/patch-android.mjs
           npx cap sync android
-
-      - name: Use the fixed signing key (so updates install over the old app)
+      - name: Use the fixed signing key
         run: mkdir -p ~/.android && cp android-res/debug.keystore ~/.android/debug.keystore
-
       - name: Build APK
         run: |
           cd android
+          echo "sdk.dir=$ANDROID_HOME" > local.properties
           chmod +x gradlew
           ./gradlew assembleDebug --no-daemon --stacktrace
           cp app/build/outputs/apk/debug/app-debug.apk ../LifeOS.apk
-
-      - name: Publish release (download this on your phone)
+      - name: Publish release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: v1.0.${{ github.run_number }}
           name: LifeOS v1.0.${{ github.run_number }}
-          body: Download **LifeOS.apk** below on your Android phone and install it. Installing a newer version keeps all your data.
+          body: Download LifeOS.apk below on your Android phone and install it. Newer versions keep your data.
           files: LifeOS.apk
           make_latest: true
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: LifeOS-apk
-          path: LifeOS.apk

@@ -1,0 +1,26 @@
+{
+  "name": "lifeos",
+  "version": "1.0.0",
+  "description": "LifeOS — my all-in-one daily routine app (meds, prayers, mess, classes, marks, health, GitHub)",
+  "scripts": {
+    "build": "esbuild src/main.js --bundle --format=iife --target=chrome90 --minify --outfile=www/app.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@capacitor/android": "^9.1.1",
+    "@capacitor/app": "^9.0.2",
+    "@capacitor/core": "^9.1.1",
+    "@capacitor/filesystem": "^9.0.0",
+    "@capacitor/haptics": "^9.0.0",
+    "@capacitor/local-notifications": "^9.0.0",
+    "@capacitor/share": "^9.0.2",
+    "adhan": "^4.4.6"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^9.1.1",
+    "esbuild": "^0.28.2"
+  },
+  "private": true
+}

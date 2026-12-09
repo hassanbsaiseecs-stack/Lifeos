@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>LifeOS</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="app">
+    <main id="view"></main>
+    <nav id="tabs">
+      <button data-tab="today"><span class="ti">☀️</span><span>Today</span></button>
+      <button data-tab="health"><span class="ti">💚</span><span>Health</span></button>
+      <button data-tab="uni"><span class="ti">🎓</span><span>Uni</span></button>
+      <button data-tab="career"><span class="ti">🚀</span><span>Career</span></button>
+      <button data-tab="more"><span class="ti">⚙️</span><span>More</span></button>
+    </nav>
+  </div>
+  <div id="sheet-wrap" hidden><div id="sheet-backdrop"></div><div id="sheet"></div></div>
+  <div id="toast" hidden></div>
+  <script src="app.js"></script>
+</body>
+</html>

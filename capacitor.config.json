@@ -1,0 +1,11 @@
+{
+  "appId": "pk.nust.hassan.lifeos",
+  "appName": "LifeOS",
+  "webDir": "www",
+  "plugins": {
+    "LocalNotifications": {
+      "smallIcon": "ic_stat_lifeos",
+      "iconColor": "#14b8a6"
+    }
+  }
+}

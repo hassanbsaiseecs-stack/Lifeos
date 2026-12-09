@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- ring -->
+    <path android:fillColor="#FF14B8A6"
+        android:pathData="M54,28A26,26 0,1 0,80 54,26 26,0 0,0 54,28ZM54,33A21,21 0,1 1,33 54,21 21,0 0,1 54,33Z"/>
+    <!-- clock hands -->
+    <path android:fillColor="#FFE8EEFC"
+        android:pathData="M51.5,38H56.5V52.6L66.2,58.2L63.7,62.5L51.5,55.4Z"/>
+    <!-- heart dot -->
+    <path android:fillColor="#FFF472B6"
+        android:pathData="M54,71.5C54,71.5 47,67.2 47,62.8C47,60.6 48.7,59 50.7,59C52.1,59 53.3,59.8 54,61C54.7,59.8 55.9,59 57.3,59C59.3,59 61,60.6 61,62.8C61,67.2 54,71.5 54,71.5Z"/>
+</vector>
